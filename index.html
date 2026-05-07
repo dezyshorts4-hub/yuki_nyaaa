@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>3D Viewer</title>
+    <style>
+        /* Barcha ortiqcha bo'shliqlarni olib tashlaymiz */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Qora fon va ekran o'rtasiga joylashtirish */
+        body {
+            background-color: #121212;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            width: 100vw;
+            overflow: hidden; /* Ekranda aylanib ketmasligi (scroll) uchun */
+        }
+
+        /* Telefon uchun standart (To'liq ekran) */
+        .model-container {
+            width: 100vw;
+            height: 100vh;
+            background: #000;
+            position: relative;
+        }
+
+        /* Kompyuter (Katta ekranlar) uchun dizayn (Yashil ramka) */
+        @media (min-width: 768px) {
+            .model-container {
+                width: 90vw;
+                height: 90vh;
+                border: 2px solid #00ff00;
+                border-radius: 15px;
+                box-shadow: 0 0 25px rgba(0, 255, 0, 0.3);
+            }
+        }
+
+        /* Iframe doim konteynerga moslashadi */
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: inherit; /* Ramka chetlarini yumaloqlash */
+        }
+    </style>
+</head>
+<body>
+
+    <div class="model-container">
+        <iframe title="3D Model" 
+            src="https://sketchfab.com/models/e738a1d92ded4b54a8366aa77d5af846/embed?autostart=1&ui_infos=0&ui_watermark=0&ui_theme=dark" 
+            allow="autoplay; fullscreen; vr" 
+            allowvr 
+            allowfullscreen 
+            mozallowfullscreen="true" 
+            webkitallowfullscreen="true">
+        </iframe>
+    </div>
+
+</body>
+</html>
